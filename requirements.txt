@@ -1,0 +1,5 @@
+# No external dependencies required
+# The user_management.py module uses only Python standard library
+#
+# If you need testing dependencies, uncomment the following:
+# pytest>=7.0.0
