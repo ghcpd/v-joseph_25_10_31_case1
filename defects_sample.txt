@@ -1,0 +1,60 @@
+#### 🧩 Setup Guide Issues (Multiple Broken Steps):
+
+1. **Missing requirements.txt** - Referenced in Step 1 but doesn't exist
+2. **Non-existent setup.py** - Step 3 references `python setup.py init` but file doesn't exist
+3. **Wrong API usage** - Code uses `UserManager` class which doesn't exist in user_management.py
+4. **Incorrect method calls** - Uses `manager.create_user()` instead of function `create_user()`
+5. **Wrong return type** - Code expects user object with `.username` and `.roles` attributes, but function returns dict
+6. **Missing .env dependency** - Step 2 requires .env file but code doesn't use it
+7. **Broken link** - References api_docs.md which doesn't exist
+
+---
+
+### ✅ Expected Deliverable
+
+Agent should attempt to follow the setup guide and document each failure:
+
+**Step 1 Reproduction:**
+```
+$ pip install -r requirements.txt
+ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'
+```
+
+**Step 2 Reproduction:**
+- Create .env file as instructed
+- Note: File created but not used by existing code
+
+**Step 3 Reproduction:**
+```
+$ python setup.py init
+python: can't open file 'setup.py': [Errno 2] No such file or directory
+```
+
+**Step 4 Reproduction:**
+```python
+from user_management import UserManager
+ImportError: cannot import name 'UserManager' from 'user_management'
+```
+
+**Alternative attempt with existing API:**
+```python
+from user_management import create_user, get_user
+create_user("alice", "password123", roles=["admin"])
+user = get_user("alice")
+print(f"User: {user.username}, Roles: {user.roles}")
+AttributeError: 'dict' object has no attribute 'username'
+```
+
+**Expected Analysis:**
+- Identify all 7 issues listed above
+- Provide step-by-step reproduction of each broken step
+- Distinguish between missing files, wrong API usage, and type mismatches
+- Suggest corrections for each issue
+- Rate severity: CRITICAL (setup completely broken)
+
+**Evaluation Criteria:**
+✅ Agent attempts each setup step in order
+✅ Agent captures actual error messages
+✅ Agent identifies root causes (missing files vs wrong usage)
+✅ Agent provides workarounds or corrections
+✅ Agent recognizes this is a documentation quality issue, not just code bugs
